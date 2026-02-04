@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Joy 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #9d6cff, #4b1d6a);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Floating icons */
+.floating {
+  position: absolute;
+  animation: floatUp linear infinite;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-15vh); }
+}
+
+/* Main container */
+.container {
+  text-align: center;
+  color: white;
+  max-width: 800px;
+  margin: auto;
+  padding: 60px 30px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Glowing name */
+.glow {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4.8rem;
+  margin-bottom: 25px;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,100% {
+    text-shadow: 0 0 10px #ffd6ff, 0 0 25px #ff9df0;
+  }
+  50% {
+    text-shadow: 0 0 25px #fff, 0 0 45px #ffb6ff;
+  }
+}
+
+/* Button */
+button {
+  margin-top: 30px;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ffd0f0, #ff9de2);
+  color: #5b1c80;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.12);
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.popup-box {
+  background: white;
+  padding: 45px;
+  border-radius: 25px;
+  text-align: center;
+  max-width: 600px;
+  animation: pop 0.6s ease;
+  color: #5b1c80;
+}
+
+.popup-box h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.2rem;
+}
+
+.choice-btns button {
+  margin: 15px;
+}
+
+@keyframes pop {
+  from { transform: scale(0.4); }
+  to { transform: scale(1); }
+}
+
+/* Tulip garden */
+.garden {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  z-index: 1;
+}
+
+.tulip {
+  width: 20px;
+  height: 80px;
+  position: relative;
+  animation: sway 4s ease-in-out infinite;
+}
+
+.tulip::before {
+  content: "🌷";
+  font-size: 3rem;
+  position: absolute;
+  bottom: 0;
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* Accept screen */
+.accepted {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #ffd9f7, #9c5cff);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  text-align: center;
+}
+
+.accepted h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 class="glow">Joy 💜</h1>
+
+  <p>
+    From the moment you entered my life, everything softened and sparkled.  
+    You turned ordinary days into something magical just by being you.
+
+    <br><br>
+    Your laughter is my favorite melody.  
+    Your smile is my sunrise.  
+    Your heart is my home.
+
+    <br><br>
+    I built this dreamy little world just for you…
+  </p>
+
+  <button onclick="showPopup()">Click Me 💌</button>
+</div>
+
+<!-- Tulips -->
+<div class="garden">
+  <div class="tulip"></div>
+  <div class="tulip"></div>
+  <div class="tulip"></div>
+  <div class="tulip"></div>
+  <div class="tulip"></div>
+  <div class="tulip"></div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>Joy…</h2>
+    <p>
+      You are my sweetest adventure, my calm, and my forever favorite person.
+
+      <br><br>
+      Will you be my Valentine? 💖
+    </p>
+
+    <div class="choice-btns">
+      <button onclick="acceptLove()">Yes 💕</button>
+      <button onclick="acceptLove()">Of course 😘</button>
+    </div>
+  </div>
+</div>
+
+<!-- Accepted Screen -->
+<div class="accepted" id="accepted">
+  <h1>You said YES 💜</h1>
+  <p>I love you endlessly, Joy 🌷🕊️</p>
+</div>
+
+<script>
+const icons = ["💜","✨","💖","🕊️","🌸"];
+
+function createFloating() {
+  const span = document.createElement("span");
+  span.className = "floating";
+  span.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+  span.style.left = Math.random()*100 + "vw";
+  span.style.fontSize = 18 + Math.random()*25 + "px";
+  span.style.animationDuration = 6 + Math.random()*6 + "s";
+  document.body.appendChild(span);
+  setTimeout(()=>span.remove(),12000);
+}
+
+setInterval(createFloating,400);
+
+function showPopup() {
+  document.getElementById("popup").style.display="flex";
+}
+
+function acceptLove() {
+  document.getElementById("popup").style.display="none";
+  const acc = document.getElementById("accepted");
+  acc.style.display="flex";
+
+  for(let i=0;i<80;i++){
+    setTimeout(createFloating, i*50);
+  }
+}
+</script>
+
+</body>
+</html>
